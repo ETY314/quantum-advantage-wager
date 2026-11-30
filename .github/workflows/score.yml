@@ -1,0 +1,31 @@
+name: 更新赌约进度
+on:
+  push:
+    paths:
+      - wager.json
+      - render.py
+      - .github/workflows/score.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wager-score-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.ref_name }}
+      - run: python3 render.py
+      - name: 提交最新计分
+        run: |
+          if ! git diff --quiet -- README.md; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- README.md
+            git commit -m '更新公开赌约进度'
+            git push
+          fi
