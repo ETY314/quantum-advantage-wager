@@ -4,6 +4,8 @@ on:
     paths:
       - wager.json
       - render.py
+      - catalog.py
+      - data/tasks.csv
       - .github/workflows/score.yml
   workflow_dispatch:
 permissions:
@@ -20,12 +22,13 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
       - run: python3 render.py
+      - run: python3 catalog.py
       - name: 提交最新计分
         run: |
-          if ! git diff --quiet -- README.md; then
+          if ! git diff --quiet -- README.md CATALOG.md EXTENSIONS.md PRIORITIES.md data/tasks.csv; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add -- README.md
+            git add -- README.md CATALOG.md EXTENSIONS.md PRIORITIES.md data/tasks.csv
             git commit -m '更新公开赌约进度'
             git push
           fi

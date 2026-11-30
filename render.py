@@ -1,5 +1,6 @@
 """从公开证据生成 GitHub README。仅依赖 Python 标准库。"""
 import json
+import csv
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -64,7 +65,9 @@ def render(wager):
         "",
         f"**赌注：{wager['stake']}。** 最近核查于 {reviewed.isoformat()}。",
         "",
-        f"**[查看全部 103 项算法与计算任务](CATALOG.md)**。下方进度条暂按原研究表建议的 {n} 个问题族计分。完整清单也收录了已有经典多项式算法的对照项、相关变体和黑箱查询任务。",
+        f"**{research_links()}**。下方进度条暂按原研究表建议的 {n} 个问题族计分。",
+        "",
+        "[重要度排名与逐项理由](PRIORITIES.md) · [完整数据 CSV](data/tasks.csv) · [文献覆盖与去重规则](COVERAGE.md) · [变更日志](data/audit-history.csv)",
         "",
         f"**{state} · 当前 {confirmed}/{n}（{confirmed/n:.2%}） · 获胜线 {needed}/{n}（至少 80%）**",
         "",
@@ -102,6 +105,13 @@ def render(wager):
         lines.append(f"- {item['date']} · **{item['id']}** · {item['note']}{suffix} [原文]({item['source']})")
     lines.extend(["", "如有新证明，可提交 Issue 并附原始论文、定理编号、适用参数与随机性。维护者更新 [计分数据](wager.json) 后，由脚本重新生成此页。", ""])
     return "\n".join(lines)
+
+
+def research_links():
+    with (ROOT / "data" / "tasks.csv").open(encoding="utf-8-sig", newline="") as stream:
+        records = list(csv.DictReader(stream))
+    original = sum(row["范围"] == "原清单" for row in records)
+    return f"研究库 {len(records)} 项：[原清单 {original} 项](CATALOG.md) · [扩展 {len(records)-original} 项](EXTENSIONS.md)"
 
 
 if __name__ == "__main__":
