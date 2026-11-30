@@ -1,0 +1,149 @@
+id,terms
+Q001,integer factorization|integer factoring|factoring integers
+Q002,finite field discrete logarithm|finite fields of large characteristic|discrete logarithm problem
+Q003,elliptic curve discrete logarithm|elliptic curve discrete log|ecdlp
+Q004,pell equation|pell's equation|real quadratic regulator
+Q005,principal ideal problem|principal ideal generator
+Q006,unit group of a number field|unit group computation|unit groups of number fields
+Q007,ideal class group|class group computation
+Q008,gauss sum|gauss sums
+Q009,kronecker coefficient|plethysm coefficient|representation theoretic multiplicities|representation theoretic multiplicity
+Q010,small characteristic discrete logarithm|discrete logarithms in finite fields|fixed characteristic discrete logarithm
+Q011,zeta function of a curve|zeta functions of curves|zeta functions of algebraic curves|point counting
+Q012,isogeny finding|isogeny path|elliptic curve isogenies
+Q013,exponential congruence|exponential congruences
+Q014,primality testing|primality proving|primality proof
+Q015,maximum likelihood decoding|minimum distance decoding|nearest codeword
+Q016,short integer solution|short integer solutions|constrained integer solution
+Q017,shortest vector problem|closest vector problem|learning with errors|lattice sieving
+Q018,abelian hidden subgroup|abelian hsp
+Q019,simon's problem|simon problem|simon's algorithm|simon period
+Q020,deutsch jozsa|deutsch-jozsa
+Q021,bernstein vazirani|bernstein-vazirani
+Q022,recursive fourier sampling
+Q023,forrelation|fourier checking
+Q024,nonabelian hidden subgroup|non abelian hidden subgroup|non-abelian hidden subgroup
+Q025,dihedral hidden subgroup|dihedral coset|kuperberg sieve
+Q026,hidden shift|hidden shifts
+Q027,hidden nonlinear structure|hidden polynomial graph|hidden flat of centers
+Q028,welded trees|welded tree|glued trees
+Q029,black box group|black-box group|group isomorphism
+Q030,black box ring|black-box ring|quantum algorithms for ideals
+Q031,grover search|grover's algorithm|unstructured search
+Q032,amplitude estimation|amplitude amplification
+Q033,element distinctness|collision finding
+Q034,k distinctness|k-distinctness|claw finding|subset finding
+Q035,formula evaluation|nand tree|and-or formula
+Q036,ordered search|quantum binary search
+Q037,pattern matching|string matching
+Q038,longest common substring|approximate pattern matching|string rotation
+Q039,edit distance|lempel ziv|string compression
+Q040,star free language|star-free language
+Q041,polynomial interpolation
+Q042,counterfeit coin|group testing|search with wildcards
+Q043,junta testing|testing juntas
+Q044,distribution testing|testing distributions|distribution property testing
+Q045,matrix product verification|verifying matrix products|matrix multiplication verification
+Q046,matrix rank|determinant computation
+Q047,matrix commutativity|commuting matrices
+Q048,group commutativity|commutativity testing
+Q049,semiring matrix multiplication|matrix multiplication over semirings
+Q050,triangle finding|triangle detection|graph collision|subgraph finding
+Q051,minimum spanning tree|minimum spanning forest|graph connectivity|bipartiteness|shortest path
+Q052,maximum flow|min cut|minimum cut|maximum matching
+Q053,graph sparsification|spectral sparsification
+Q054,effective resistance|electrical resistance
+Q055,convex hull|quantum divide and conquer
+Q056,radial function|curvelet transform
+Q057,linear programming|convex optimization
+Q058,semidefinite programming|semidefinite program
+Q059,linear systems of equations|linear system solver
+Q060,principal eigenvector|leading eigenvector
+Q061,zero sum game|zero-sum game
+Q062,gradient estimation|quantum integration|mean estimation
+Q063,bqp|promisebqp|quantum circuit acceptance
+Q064,hamiltonian simulation|qubitization|sparse hamiltonian dynamics
+Q065,jones polynomial
+Q066,turaev viro|turaev-viro
+Q067,tutte polynomial|potts partition function
+Q068,quadratically signed weight enumerator|qwgt
+Q069,string rewriting|string rewriting system
+Q070,diagonal entry of a matrix power|matrix powers|powers of sparse matrices
+Q071,many body dynamics|many-body dynamics|quantum chemistry|electronic dynamics
+Q072,local hamiltonian problem|ground state energy|ground-state energy
+Q073,stabilizer circuit|clifford circuit|gottesman knill
+Q074,matrix product state|low entanglement|tensor network simulation
+Q075,low rank hamiltonian|low-rank hamiltonian
+Q076,quantum circuit sampling|quantum sampling|sampling complexity
+Q077,random circuit sampling
+Q078,boson sampling|bosonsampling
+Q079,gaussian boson sampling
+Q080,iqp|commuting quantum circuits
+Q081,complement sampling
+Q082,quantum simulated annealing|quantum markov chain|quantum walks and mixing
+Q083,3 sat|3-sat|3sat|constraint satisfaction|qubo
+Q084,subset sum|subset-sum
+Q085,traveling salesman|travelling salesman|set cover|graph bandwidth
+Q086,quantum annealing|adiabatic optimization|adiabatic quantum computation
+Q087,max e3lin2|max e3lin|max 3lin|max 3-lin
+Q088,decoded quantum interferometry|optimal polynomial intersection
+Q089,quantum recommendation|recommendation systems
+Q090,quantum principal component analysis|quantum pca
+Q091,low rank regression|low-rank regression|principal component regression
+Q092,quantum support vector|low rank svm
+Q093,supervised clustering|discriminant analysis
+Q094,low rank semidefinite|low-rank semidefinite|sdp solver
+Q095,singular value transformation|quantum matrix inversion
+Q096,quantum linear systems|quantum linear system|hhl algorithm
+Q097,quantum differential equation|quantum algorithms for differential equations|quantum ode|linear differential equations
+Q098,spectral sum|log determinant|log-determinant|schatten norm
+Q099,betti number|persistent homology|topological data analysis
+Q100,tensor pca|tensor principal component analysis|planted inference
+Q101,quantum kernel|quantum feature map|quantum machine learning
+Q102,double bracket|double-bracket
+Q103,gibbs state|quantum boltzmann machine|quantum thermal state
+X01,quantum fingerprinting|simultaneous message passing
+X02,vector in subspace|vector in a subspace
+X03,electronic structure|electronic-structure
+X04,noisy random circuit|noisy circuit sampling
+X05,gapped one dimensional|gapped one-dimensional|gapped 1d|gapped local hamiltonian
+X06,quantum key distribution|bb84
+X07,discrete logarithms in semigroups|semigroup discrete logarithm
+X08,s units|s-units|s unit group
+X09,group nonmembership|group non membership|group non-membership
+X10,yamakawa zhandry|yamakawa-zhandry|code intersection
+X11,proof of quantumness|proofs of quantumness|test of quantumness|certifiable randomness
+X12,cheat sheet|cheat-sheet|total boolean function
+X13,hidden graph|graph reconstruction|parity queries
+X14,cut queries|cut query
+X15,hidden linear function|shallow quantum circuits
+X16,dqc1|normalized trace|one clean qubit
+X17,trace closure|one clean qubit
+X18,scalar field theory|field theory scattering|vacuum to vacuum
+X19,guided local hamiltonian|guiding state|guided ground state
+X20,vibronic spectrum|vibronic spectra
+X21,otoc|out of time order|out-of-time-order|quantum echoes
+X22,matchgate|matchgates|fermionic linear optics
+X23,carleman linearization|dissipative nonlinear differential equations
+X24,hidden matching
+X25,magic square game|quantum pseudotelepathy|quantum pseudo-telepathy
+X26,max dicut|max-dicut|maximum directed cut
+X27,quantum learning from experiments|learning from experiments|quantum enhanced experiments
+X28,pauli channel|pauli noise estimation
+X29,random displacement channel|bosonic channel learning
+X30,quantum supervised classification|quantum speed up in supervised|supervised quantum learning
+X31,quantum samples|quantum examples
+X32,stoquastic|sign problem
+X33,clique homology|clique complex homology
+X34,quantum fast forwarding|quantum fast-forwarding
+X35,quantum monte carlo|quantum mean estimation|speedup of monte carlo
+X36,quantum oracle sketching|massive classical data
+X37,classical shadow|classical shadows
+X38,universal computation by quantum walk|universal quantum walk
+X39,order finding|order-finding|multiplicative order
+X40,circuit treewidth|tensor network contraction|contracting tensor networks
+X41,gaussian boson sampling on graphs|gaussian boson sampling distributions on unweighted graphs|max hafnian
+X42,quantum partition function|quantum free energy
+X43,hubbard model|density functional theory
+X44,graph isomorphism
+X45,block encoding|block-encoding|quantum singular value transformation

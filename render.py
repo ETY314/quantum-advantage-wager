@@ -51,7 +51,8 @@ def render(wager):
     needed = (4 * n + 4) // 5
     confirmed = sum(bool(records) for records in proofs.values())
     deterministic = sum(any(r["type"] == "确定性" for r in records) for records in proofs.values())
-    bar = "▰" * confirmed + "▱" * (n - confirmed)
+    blocks = confirmed * 25 // n
+    bar = "▰" * blocks + "▱" * (25 - blocks)
     if solved and solved["result"] == "P=NP":
         state = "P=NP 已获严格证明，直接获胜"
     elif confirmed >= needed:
@@ -65,13 +66,15 @@ def render(wager):
         "",
         f"**赌注：{wager['stake']}。** 最近核查于 {reviewed.isoformat()}。",
         "",
-        f"**{research_links()}**。下方进度条暂按原研究表建议的 {n} 个问题族计分。",
+        f"**{research_links()}**。2026-11-30 起，公开赌约对这 {n} 个项目一项一票，研究重要度不加权。",
+        "",
+        "[新研究自动推送](UPDATES.md) · 每天北京时间 17:25 检索新论文和官方数学仓库，发现新记录后自动发布。",
         "",
         "[重要度排名与逐项理由](PRIORITIES.md) · [完整数据 CSV](data/tasks.csv) · [文献覆盖与去重规则](COVERAGE.md) · [变更日志](data/audit-history.csv)",
         "",
         f"**{state} · 当前 {confirmed}/{n}（{confirmed/n:.2%}） · 获胜线 {needed}/{n}（至少 80%）**",
         "",
-        f"`{bar}`　每格一个问题族，实心表示已有符合口径的经典多项式时间证明。",
+        f"`{bar}`　每格代表 4 个百分点，整数票数以表格为准。",
         "",
         f"| 确定性已确认 | 含合格随机算法 | 距 80% 尚缺 |",
         "| ---: | ---: | ---: |",
@@ -84,16 +87,19 @@ def render(wager):
         "- 按原任务的输入比特长度、承诺、近似误差、成功概率和输出计时。历史证明和常数极大的多项式算法均可计分，计分不限制发现者。",
         "- 有界错随机、零错期望、经典随机采样分别标记。依赖未证假设的算法、准多项式及次指数上界均不计分。同一问题的算法变体只计一次。",
         "",
-        f"## 建议计分的 {n} 项",
+        f"## 全部 {n} 项计分明细",
         "",
-        "目前展示原研究表建议的 15 项，双方是否已冻结清单及随机算法口径仍待确认。Q016 暂按主要的经典输入 SIS∞ 任务计分；若双方约定整行还包括量子态输入变体，该项应暂计零分。",
+        "按项目发起人确认的全库口径，原来的 15 项只是历史标签。分子是已核对并登记的下限，包含经典对照及原任务本身就有的承诺。仅限特例的定理须覆盖该行的完整定义；一个问题的多个证明只记一次。资源受限任务保留原访问模型：同一接口下已有总时间多项式，不代表原量子查询次数或通信优势消失。",
+        "",
+        "证据记录中的 2026-11-30 可表示本次历史基线的核验日。项目收录、论文数量、同一工具的多个实现和重要度均不会自动增加分数。旧的 1/15 进度及其概率预测只对应旧清单。",
         "",
         "| 编号 | 问题 | 公开计分口径 | 可核验证据 |",
         "| --- | --- | --- | --- |",
     ]
     for task in tasks:
         links = "、".join(f"[{r['type']}]({r['source']})" for r in proofs[task["id"]])
-        lines.append(f"| {task['id']} | {task['name']} | {task['scope']} | {links or '待证'} |")
+        scope = task["scope"].replace("|", "\\|")
+        lines.append(f"| {task['id']} | {task['name']} | {scope} | {links or '未登记同口径得分'} |")
     lines.extend(["", "## 证据记录", ""])
     if solved:
         lines.append(f"- {solved['date']} · [{solved['result']} 的证明]({solved['source']})")

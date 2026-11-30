@@ -1,0 +1,44 @@
+name: 新研究自动推送
+on:
+  schedule:
+    - cron: "25 9 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - research_feed.py
+      - data/watch-topics.csv
+      - data/tasks.csv
+      - .github/workflows/research.yml
+permissions:
+  contents: write
+concurrency:
+  group: research-feed-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.ref_name }}
+      - name: 检索公开来源
+        id: fetch
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research_feed.py
+      - name: 推送新记录
+        run: |
+          if [ -f UPDATES.md ] && [ -n "$(git status --porcelain -- UPDATES.md)" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- UPDATES.md
+            git commit -m '推送新论文与官方数学研究动态'
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+      - name: 报告来源失败
+        if: steps.fetch.outcome == 'failure'
+        run: exit 1

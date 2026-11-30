@@ -56,7 +56,7 @@ def make_catalog(rows, original):
     dates = sorted({r["审计日期"] for r in rows})
     dates_text = dates[0] if len(dates) == 1 else dates[0] + " 至 " + dates[-1]
     notes = ("保留原 Excel 编号 Q001–Q103。「原表计分」是原表建议的票位。"
-             if original else "X 编号覆盖遗漏任务、独立资源和关键特例。每项列出最接近的原问题；新增研究记录没有直接加入赌约分母。")
+             if original else "X 编号覆盖遗漏任务、独立资源和关键特例。此处 45 项已全部纳入 148 项赌约分母，原表标记仅供溯源。")
     lines = [f"# {label} · {len(rows)} 项量子算法与计算任务", "",
              f"审计日期：{dates_text}。{notes}", "",
              "[当前计分](README.md) · [全库重要度](PRIORITIES.md) · [完整数据 CSV](data/tasks.csv) · [目录覆盖与去重](COVERAGE.md)", "",
@@ -70,7 +70,7 @@ def make_catalog(rows, original):
             key = row["编号"]
             lines.extend([f'<a name="{key.lower()}"></a>', "",
                           f"### {key}　{row['问题']}", "",
-                          f"**{row['证据分类']}** · 重要度 {row['重要度']}/10 · 原表计分：{row['原表15项']}", "",
+                          f"**{row['证据分类']}** · 重要度 {row['重要度']}/10 · 历史15项清单：{row['原表15项']}", "",
                           "| 项目 | 审计记录 |", "| --- | --- |"])
             for title, field in [("量子方法", "量子算法或模型"), ("量子复杂度", "量子复杂度与资源"),
                                  ("经典界与随机性", "经典方法与复杂度"), ("输入、输出与精度", "输入输出精度及承诺"),
