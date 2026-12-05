@@ -4,6 +4,10 @@
 
 这些是供复核的原始线索。赌约得分仍以[计分板](README.md)登记的同口径证明为准。[查看自动任务运行记录](../../actions/workflows/research.yml)
 
+## 2026-12-06
+
+- OpenAI · 数学预印本（2026-12-05） · [Add six manuscripts on exotic four-spheres and the accompanying Lean formalization](https://github.com/openai/math/commit/14ea6cac63e09eabec378c78c21b8c106640cc33)
+
 ## 2026-12-05
 
 - arXiv · [Q074](CATALOG.md#q074)（2026-12-04） · [Low-entanglement tensor-network reservoir computing with memory provided by width](https://arxiv.org/abs/2612.06309v1)
