@@ -4,6 +4,10 @@
 
 这些是供复核的原始线索。赌约得分仍以[计分板](README.md)登记的同口径证明为准。[查看自动任务运行记录](../../actions/workflows/research.yml)
 
+## 2026-12-13
+
+- OpenAI · 数学预印本（2026-12-12） · [Add December 12 mathematics manuscripts and Lean formalizations](https://github.com/openai/math/commit/2c4c41bc28c6b9ea621a8ca587988cfff55c269c)
+
 ## 2026-12-12
 
 - arXiv · [X03](EXTENSIONS.md#x03)（2026-12-11） · [Learning Electron Densities for Quantum-Informed Modeling of Biological Systems](https://arxiv.org/abs/2612.17340v1)
