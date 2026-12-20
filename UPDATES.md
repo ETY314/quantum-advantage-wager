@@ -4,6 +4,10 @@
 
 这些是供复核的原始线索。赌约得分仍以[计分板](README.md)登记的同口径证明为准。[查看自动任务运行记录](../../actions/workflows/research.yml)
 
+## 2026-12-20
+
+- OpenAI · 数学预印本（2026-12-20） · [Add December 19 mathematics manuscripts and Lean formalizations](https://github.com/openai/math/commit/da599f2cecbc41da346df8a6f7af76ef37f27771)
+
 ## 2026-12-18
 
 - arXiv · [Q057](CATALOG.md#q057)（2026-12-18） · [Hybrid Analytic Differentiability for Physics Simulation](https://arxiv.org/abs/2612.29429v1)
