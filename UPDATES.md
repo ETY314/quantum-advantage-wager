@@ -4,6 +4,10 @@
 
 这些是供复核的原始线索。赌约得分仍以[计分板](README.md)登记的同口径证明为准。[查看自动任务运行记录](../../actions/workflows/research.yml)
 
+## 2026-12-28
+
+- OpenAI · 数学预印本（2026-12-27） · [Add December 25 mathematics manuscripts and Lean formalizations](https://github.com/openai/math/commit/5fb5af031f96140e0879663415a68e2969072960)
+
 ## 2026-12-26
 
 - arXiv · [Q052](CATALOG.md#q052)（2026-12-25） · [Near-Minimum Cuts and Minimum Cuts in Weighted Graphs: Structure and Deterministic Linear-Time Algorithms](https://arxiv.org/abs/2612.41440v1)
